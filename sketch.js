@@ -13,8 +13,8 @@ UILayer = createGraphics(1000,800)
 function draw(){
   background(247, 235, 232)
 
-  ambientLight(150);
-  directionalLight(255, 255, 255, 0, -.5, -1);
+  ambientLight(250);
+  lights()
   Crab()
 }
 
@@ -26,12 +26,12 @@ push();
   orbitControl();
 pop();
 
+push();
 UILayer.clear();
 UILayer.noStroke();
-UILayer.fill(219,182, 143)
+UILayer.fill(219,182,143)
 UILayer.ellipse(900,700,200,100)
 
-push();
 resetMatrix();
 image(UILayer,0,0)
 pop();
