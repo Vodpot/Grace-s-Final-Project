@@ -87,7 +87,18 @@ paintLayer.strokeWeight(10);
     colorGreen.style("bottom", "50px");
     colorGreen.style("right", "50px");
 
-  //colorBlue = createButton()
+  colorBlue = createButton('');
+  // give the button a parent div
+    colorBlue.parent("sketch-holder");
+    colorBlue.style('background-color', '#7DCADE');
+    colorBlue.style("position", "absolute");
+    // Makes it circular
+    colorBlue.style('border-radius', '50%');
+    // Size and placement
+    colorBlue.style('width', '50px');
+    colorBlue.style('height', '50px');
+    colorBlue.style("bottom", "0px");
+    colorBlue.style("right", "90px");
   //colorPurple = createButton()
 }
 function draw(){
