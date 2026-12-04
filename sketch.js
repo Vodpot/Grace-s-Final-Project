@@ -4,13 +4,15 @@
 let oilDrum;
 let paintLayer;
 let toolmode = 1;
-// color picker variables
+// Button Variables
 let colorRed;
 let colorOrange;
 let colorYellow;
 let colorGreen;
 let colorBlue;
 let colorPurple;
+let eraser;
+let backButton;
 //other
 let sizeButton;
 let leftButton;
@@ -45,8 +47,8 @@ paintLayer.strokeWeight(10);
     // Size and placement
     colorRed.style('width', '50px');
     colorRed.style('height', '50px');
-    colorRed.style("bottom", "55px");
-    colorRed.style("right", "180px");
+    colorRed.style("bottom", "65px");
+    colorRed.style("right", "150px");
     
   colorOrange = createButton('');
   // give the button a parent div
@@ -58,8 +60,8 @@ paintLayer.strokeWeight(10);
     // Size and placement
     colorOrange.style('width', '50px');
     colorOrange.style('height', '50px');
-    colorOrange.style("bottom", "110px");
-    colorOrange.style("right", "150px");
+    colorOrange.style("bottom", "120px");
+    colorOrange.style("right", "120px");
 
   colorYellow = createButton('');
   // give the button a parent div
@@ -71,8 +73,8 @@ paintLayer.strokeWeight(10);
     // Size and placement
     colorYellow.style('width', '50px');
     colorYellow.style('height', '50px');
-    colorYellow.style("bottom", "110px");
-    colorYellow.style("right", "90px");
+    colorYellow.style("bottom", "120px");
+    colorYellow.style("right", "60px");
 
   colorGreen = createButton('');
   // give the button a parent div
@@ -84,8 +86,8 @@ paintLayer.strokeWeight(10);
     // Size and placement
     colorGreen.style('width', '50px');
     colorGreen.style('height', '50px');
-    colorGreen.style("bottom", "55px");
-    colorGreen.style("right", "60px");
+    colorGreen.style("bottom", "65px");
+    colorGreen.style("right", "30px");
 
   colorBlue = createButton('');
   // give the button a parent div
@@ -97,8 +99,8 @@ paintLayer.strokeWeight(10);
     // Size and placement
     colorBlue.style('width', '50px');
     colorBlue.style('height', '50px');
-    colorBlue.style("bottom", "0px");
-    colorBlue.style("right", "90px");
+    colorBlue.style("bottom", "10px");
+    colorBlue.style("right", "60px");
 
   colorPurple = createButton('');
   // give the button a parent div
@@ -110,8 +112,34 @@ paintLayer.strokeWeight(10);
     // Size and placement
     colorPurple.style('width', '50px');
     colorPurple.style('height', '50px');
-    colorPurple.style("bottom", "0px");
-    colorPurple.style("right", "150px");
+    colorPurple.style("bottom", "10px");
+    colorPurple.style("right", "120px");
+
+    eraser = createButton('');
+     // give the button a parent div
+    eraser.parent("sketch-holder");
+    eraser.style('background-color', '#ffffff');
+    eraser.style("position", "absolute");
+    // Makes it circular
+    eraser.style('border-radius', '50%');
+    // Size and placement
+    eraser.style('width', '60px');
+    eraser.style('height', '60px');
+    eraser.style("bottom", "60px");
+    eraser.style("right", "85px");
+
+    backButton = createButton('Back');
+    // give the button a parent div
+    backButton.parent("sketch-holder");
+    backButton.style('background-color', '#ffffff');
+    backButton.style("position", "absolute");
+    // Size and placement
+    backButton.style('width', '60px');
+    backButton.style('height', '30px');
+    backButton.style("top", "30px");
+    backButton.style("left", "20px");
+
+
 }
 function draw(){
   background(58, 50, 56)
