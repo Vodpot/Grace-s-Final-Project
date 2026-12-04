@@ -45,8 +45,8 @@ paintLayer.strokeWeight(10);
     // Size and placement
     colorRed.style('width', '50px');
     colorRed.style('height', '50px');
-    colorRed.style("bottom", "50px");
-    colorRed.style("right", "190px");
+    colorRed.style("bottom", "55px");
+    colorRed.style("right", "180px");
     
   colorOrange = createButton('');
   // give the button a parent div
@@ -58,7 +58,7 @@ paintLayer.strokeWeight(10);
     // Size and placement
     colorOrange.style('width', '50px');
     colorOrange.style('height', '50px');
-    colorOrange.style("bottom", "100px");
+    colorOrange.style("bottom", "110px");
     colorOrange.style("right", "150px");
 
   colorYellow = createButton('');
@@ -71,7 +71,7 @@ paintLayer.strokeWeight(10);
     // Size and placement
     colorYellow.style('width', '50px');
     colorYellow.style('height', '50px');
-    colorYellow.style("bottom", "100px");
+    colorYellow.style("bottom", "110px");
     colorYellow.style("right", "90px");
 
   colorGreen = createButton('');
@@ -84,8 +84,8 @@ paintLayer.strokeWeight(10);
     // Size and placement
     colorGreen.style('width', '50px');
     colorGreen.style('height', '50px');
-    colorGreen.style("bottom", "50px");
-    colorGreen.style("right", "50px");
+    colorGreen.style("bottom", "55px");
+    colorGreen.style("right", "60px");
 
   colorBlue = createButton('');
   // give the button a parent div
@@ -99,7 +99,19 @@ paintLayer.strokeWeight(10);
     colorBlue.style('height', '50px');
     colorBlue.style("bottom", "0px");
     colorBlue.style("right", "90px");
-  //colorPurple = createButton()
+
+  colorPurple = createButton('');
+  // give the button a parent div
+    colorPurple.parent("sketch-holder");
+    colorPurple.style('background-color', '#C794BA');
+    colorPurple.style("position", "absolute");
+    // Makes it circular
+    colorPurple.style('border-radius', '50%');
+    // Size and placement
+    colorPurple.style('width', '50px');
+    colorPurple.style('height', '50px');
+    colorPurple.style("bottom", "0px");
+    colorPurple.style("right", "150px");
 }
 function draw(){
   background(58, 50, 56)
