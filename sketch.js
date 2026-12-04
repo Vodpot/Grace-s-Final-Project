@@ -3,16 +3,27 @@
 //define 3D model variable
 let oilDrum;
 let paintLayer;
-let hitLayer;
-let uvMap;
-let rotY = 0;
-let zoom = 1;
-let prevPaintX = null;
-let prevPaintY = null;
-let toolmode = 1;  
+let toolmode = 1;
+// color picker variables
+let colorRed;
+let colorOrange;
+let colorYellow;
+let colorGreen;
+let colorBlue;
+let colorPurple;
+//other
+let sizeButton;
+let leftButton;
+let rightButton;
+let lightR = 255;
+let lightG = 255;
+let lightB = 255;
+let canvas
+
 
 async function setup(){
-  createCanvas(1000,800, WEBGL);
+  canvas = createCanvas(1000,800, WEBGL);
+  canvas.parent("sketch-holder");
   //load the 3D
 oilDrum = await loadModel('./Assets/OilDrum2.obj');
 pixelDensity(1);
@@ -22,12 +33,46 @@ paintLayer = createGraphics(200,200);
 paintLayer.background(255);
 paintLayer.stroke(100);
 paintLayer.strokeWeight(10);
+
+ //Create 6 color buttons
+  colorRed = createButton('');
+  // give the button a parent div
+    colorRed.parent("sketch-holder");
+    colorRed.style('background-color', '#E68A75');
+    colorRed.style("position", "absolute");
+    // Makes it circular
+    colorRed.style('border-radius', '50%');
+    // Size and placement
+    colorRed.style('width', '50px');
+    colorRed.style('height', '50px');
+    colorRed.style("bottom", "40px");
+    colorRed.style("right", "300px");
+    
+  colorOrange = createButton('');
+  // give the button a parent div
+    colorOrange.parent("sketch-holder");
+    colorOrange.style('background-color', '#F9AD77');
+    colorOrange.style("position", "absolute");
+    // Makes it circular
+    colorOrange.style('border-radius', '50%');
+    // Size and placement
+    colorOrange.style('width', '50px');
+    colorOrange.style('height', '50px');
+    colorOrange.style("bottom", "80px");
+    colorOrange.style("right", "250px");
+
+  colorYellow = createButton('');
+  //colorGreen = createButton()
+  //colorBlue = createButton()
+  //colorPurple = createButton()
 }
 function draw(){
   background(58, 50, 56)
 
+//lighting
   ambientLight(250);
   lights();
+
   //  Key for movement control constrained to right mouse
   if (toolmode === 1) {
     orbitControl();
@@ -40,7 +85,7 @@ function draw(){
   if (toolmode == 3) {
     //Color picker
   }
-
+ 
   //call a model
   Crab()
   }
@@ -62,7 +107,6 @@ function Crab(){
 push();
   noStroke()
   scale(20);
-  rotateY(rotY)
   texture(paintLayer);
   model(oilDrum);
 pop();
