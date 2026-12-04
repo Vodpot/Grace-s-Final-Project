@@ -45,8 +45,8 @@ paintLayer.strokeWeight(10);
     // Size and placement
     colorRed.style('width', '50px');
     colorRed.style('height', '50px');
-    colorRed.style("bottom", "40px");
-    colorRed.style("right", "200px");
+    colorRed.style("bottom", "50px");
+    colorRed.style("right", "190px");
     
   colorOrange = createButton('');
   // give the button a parent div
@@ -58,7 +58,7 @@ paintLayer.strokeWeight(10);
     // Size and placement
     colorOrange.style('width', '50px');
     colorOrange.style('height', '50px');
-    colorOrange.style("bottom", "80px");
+    colorOrange.style("bottom", "100px");
     colorOrange.style("right", "150px");
 
   colorYellow = createButton('');
@@ -71,9 +71,22 @@ paintLayer.strokeWeight(10);
     // Size and placement
     colorYellow.style('width', '50px');
     colorYellow.style('height', '50px');
-    colorYellow.style("bottom", "90px");
+    colorYellow.style("bottom", "100px");
     colorYellow.style("right", "90px");
-  //colorGreen = createButton()
+
+  colorGreen = createButton('');
+  // give the button a parent div
+    colorGreen.parent("sketch-holder");
+    colorGreen.style('background-color', '#CAE58A');
+    colorGreen.style("position", "absolute");
+    // Makes it circular
+    colorGreen.style('border-radius', '50%');
+    // Size and placement
+    colorGreen.style('width', '50px');
+    colorGreen.style('height', '50px');
+    colorGreen.style("bottom", "50px");
+    colorGreen.style("right", "50px");
+
   //colorBlue = createButton()
   //colorPurple = createButton()
 }
