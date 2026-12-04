@@ -21,6 +21,7 @@ let lightR = 255;
 let lightG = 255;
 let lightB = 255;
 let canvas
+let angle
 
 
 async function setup(){
@@ -28,7 +29,7 @@ async function setup(){
   canvas.parent("sketch-holder");
   //load the 3D
 oilDrum = await loadModel('./Assets/OilDrum2.obj');
-pixelDensity(1);
+angleMode(DEGREES)
 
 //Paintable textures that user sees
 paintLayer = createGraphics(200,200);
@@ -147,6 +148,17 @@ function draw(){
 //lighting
   ambientLight(250);
   lights();
+
+// Cursor paintbrush shape
+  let x = mouseX - width / 2;
+  let y = mouseY - height / 2;
+  push();
+   fill(123, 88, 75);
+    noStroke();
+    translate(x, y, 0);
+    cylinder(5, 50);
+    rotate(45,45,0)
+  pop();
 
   //  Key for movement control constrained to right mouse
   if (toolmode === 1) {
