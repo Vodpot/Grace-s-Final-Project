@@ -48,7 +48,7 @@ paintLayer.strokeWeight(10);
     colorRed.style('width', '50px');
     colorRed.style('height', '50px');
     colorRed.style("bottom", "65px");
-    colorRed.style("right", "150px");
+    colorRed.style("right", "140px");
     
   colorOrange = createButton('');
   // give the button a parent div
@@ -61,7 +61,7 @@ paintLayer.strokeWeight(10);
     colorOrange.style('width', '50px');
     colorOrange.style('height', '50px');
     colorOrange.style("bottom", "120px");
-    colorOrange.style("right", "120px");
+    colorOrange.style("right", "110px");
 
   colorYellow = createButton('');
   // give the button a parent div
@@ -74,7 +74,7 @@ paintLayer.strokeWeight(10);
     colorYellow.style('width', '50px');
     colorYellow.style('height', '50px');
     colorYellow.style("bottom", "120px");
-    colorYellow.style("right", "60px");
+    colorYellow.style("right", "50px");
 
   colorGreen = createButton('');
   // give the button a parent div
@@ -87,7 +87,7 @@ paintLayer.strokeWeight(10);
     colorGreen.style('width', '50px');
     colorGreen.style('height', '50px');
     colorGreen.style("bottom", "65px");
-    colorGreen.style("right", "30px");
+    colorGreen.style("right", "20px");
 
   colorBlue = createButton('');
   // give the button a parent div
@@ -100,7 +100,7 @@ paintLayer.strokeWeight(10);
     colorBlue.style('width', '50px');
     colorBlue.style('height', '50px');
     colorBlue.style("bottom", "10px");
-    colorBlue.style("right", "60px");
+    colorBlue.style("right", "50px");
 
   colorPurple = createButton('');
   // give the button a parent div
@@ -113,7 +113,7 @@ paintLayer.strokeWeight(10);
     colorPurple.style('width', '50px');
     colorPurple.style('height', '50px');
     colorPurple.style("bottom", "10px");
-    colorPurple.style("right", "120px");
+    colorPurple.style("right", "110px");
 
     eraser = createButton('');
      // give the button a parent div
@@ -126,7 +126,7 @@ paintLayer.strokeWeight(10);
     eraser.style('width', '60px');
     eraser.style('height', '60px');
     eraser.style("bottom", "60px");
-    eraser.style("right", "85px");
+    eraser.style("right", "75px");
 
     backButton = createButton('Back');
     // give the button a parent div
@@ -137,7 +137,7 @@ paintLayer.strokeWeight(10);
     backButton.style('width', '60px');
     backButton.style('height', '30px');
     backButton.style("top", "30px");
-    backButton.style("left", "20px");
+    backButton.style("left", "30px");
 
 
 }
