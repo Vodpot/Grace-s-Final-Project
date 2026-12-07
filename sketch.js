@@ -32,10 +32,9 @@ oilDrum = await loadModel('./Assets/OilDrum2.obj');
 angleMode(DEGREES)
 
 //Paintable textures that user sees
-paintLayer = createGraphics(200,200);
+paintLayer = createGraphics(200,200,WEBGL);
 paintLayer.background(255);
-paintLayer.stroke(100);
-paintLayer.strokeWeight(10);
+paintLayer.noStroke();
 
  //Create 6 color buttons
   colorRed = createButton('');
@@ -163,14 +162,20 @@ function draw(){
   //  Key for movement control constrained to right mouse
   if (toolmode === 1) {
     orbitControl();
+    
  }
  //  Key for painting the model
-  if (toolmode === 2) {
+  if (toolmode === 2 && mouseIsPressed) {
     //draw stuff
-  }
-  // Key for choosing a color
-  if (toolmode == 3) {
-    //Color picker
+    let u = constrain(mouseX / width, 0, 1);
+    let v = constrain(mouseY / height, 0, 1);
+
+    // Flip v if your model's texture appears upside down
+    let px = u * paintLayer.width;
+    let py = v * paintLayer.height;
+
+    paintLayer.fill(255, 80, 60);
+    paintLayer.circle(px, py, 16);
   }
  
   //call a model
@@ -184,9 +189,6 @@ function keyPressed() {
   }
   if (key === '2'){
     toolmode = 2
-  }
-  if (key === '3'){
-    toolmode = 3
   }
 }
 
