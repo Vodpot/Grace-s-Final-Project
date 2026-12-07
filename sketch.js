@@ -4,6 +4,7 @@
 let oilDrum;
 let paintLayer;
 let toolmode = 1;
+let modelSize = 20
 // Button Variables
 let colorRed;
 let colorOrange;
@@ -13,6 +14,7 @@ let colorBlue;
 let colorPurple;
 let eraser;
 let backButton;
+//let colorChoice = 10
 //other
 let sizeButton;
 let leftButton;
@@ -20,8 +22,11 @@ let rightButton;
 let lightR = 255;
 let lightG = 255;
 let lightB = 255;
-let canvas
-let angle
+let canvas;
+let angle;
+let modelXR = 0;
+let modelYR = 0;
+let modelZR = 0;
 
 
 async function setup(){
@@ -32,7 +37,7 @@ oilDrum = await loadModel('./Assets/OilDrum2.obj');
 angleMode(DEGREES)
 
 //Paintable textures that user sees
-paintLayer = createGraphics(200,200,WEBGL);
+paintLayer = createGraphics(200,200);
 paintLayer.background(255);
 paintLayer.noStroke();
 
@@ -49,7 +54,8 @@ paintLayer.noStroke();
     colorRed.style('height', '50px');
     colorRed.style("bottom", "65px");
     colorRed.style("right", "140px");
-    
+    colorRed.mousePressed(colorChoice = 10);
+  
   colorOrange = createButton('');
   // give the button a parent div
     colorOrange.parent("sketch-holder");
@@ -62,6 +68,7 @@ paintLayer.noStroke();
     colorOrange.style('height', '50px');
     colorOrange.style("bottom", "120px");
     colorOrange.style("right", "110px");
+    colorOrange.mousePressed(colorChoice = 20);
 
   colorYellow = createButton('');
   // give the button a parent div
@@ -75,6 +82,7 @@ paintLayer.noStroke();
     colorYellow.style('height', '50px');
     colorYellow.style("bottom", "120px");
     colorYellow.style("right", "50px");
+    colorYellow.mousePressed(colorChoice = 30);
 
   colorGreen = createButton('');
   // give the button a parent div
@@ -88,6 +96,7 @@ paintLayer.noStroke();
     colorGreen.style('height', '50px');
     colorGreen.style("bottom", "65px");
     colorGreen.style("right", "20px");
+    colorGreen.mousePressed(colorChoice = 40);
 
   colorBlue = createButton('');
   // give the button a parent div
@@ -101,6 +110,7 @@ paintLayer.noStroke();
     colorBlue.style('height', '50px');
     colorBlue.style("bottom", "10px");
     colorBlue.style("right", "50px");
+    colorBlue.mousePressed(colorChoice = 50);
 
   colorPurple = createButton('');
   // give the button a parent div
@@ -114,6 +124,7 @@ paintLayer.noStroke();
     colorPurple.style('height', '50px');
     colorPurple.style("bottom", "10px");
     colorPurple.style("right", "110px");
+    colorPurple.mousePressed(colorChoice = 60);
 
     eraser = createButton('');
      // give the button a parent div
@@ -127,6 +138,7 @@ paintLayer.noStroke();
     eraser.style('height', '60px');
     eraser.style("bottom", "60px");
     eraser.style("right", "75px");
+    eraser.mousePressed(colorChoice = 100);
 
     backButton = createButton('Back');
     // give the button a parent div
@@ -145,7 +157,7 @@ function draw(){
   background(58, 50, 56)
 
 //lighting
-  ambientLight(250);
+  ambientLight(50);
   lights();
 
 // Cursor paintbrush shape
@@ -155,26 +167,48 @@ function draw(){
    fill(123, 88, 75);
     noStroke();
     translate(x, y, 0);
-    cylinder(5, 50);
     rotate(45,45,0)
+    cylinder(mouseX,mouseY,40)
   pop();
 
   //  Key for movement control constrained to right mouse
   if (toolmode === 1) {
-    orbitControl();
-    
+    // Movement Keys
+    if(keyIsPressed){
+      if(key == "w"){
+        modelXR++;
+      } else if (key == "s"){
+        modelXR--;
+      } else if (key == "a"){
+        modelYR++;
+      } else if (key == "d"){
+        modelYR--;
+      } else if (key == "q"){
+        modelSize++;
+      } else if (key == "e"){
+        modelSize--;
+      }
+
+    }    
  }
+
+
  //  Key for painting the model
   if (toolmode === 2 && mouseIsPressed) {
     //draw stuff
     let u = constrain(mouseX / width, 0, 1);
-    let v = constrain(mouseY / height, 0, 1);
+    let v = constrain(1-mouseY / height, 0, 1);
 
     // Flip v if your model's texture appears upside down
     let px = u * paintLayer.width;
     let py = v * paintLayer.height;
 
-    paintLayer.fill(255, 80, 60);
+    if (colorChoice == 10){
+    paintLayer.fill(230, 138, 117)
+    } else if (colorChoice == 20){
+      paintLayer.fill( 249, 173, 119)
+    }
+    
     paintLayer.circle(px, py, 16);
   }
  
@@ -195,7 +229,10 @@ function keyPressed() {
 function Crab(){
 push();
   noStroke()
-  scale(20);
+  scale(modelSize);
+  rotateX(modelXR)
+  rotateY(modelYR)
+  rotateZ(modelZR)
   texture(paintLayer);
   model(oilDrum);
 pop();
