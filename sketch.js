@@ -3,8 +3,10 @@
 //define 3D model variable
 let oilDrum;
 let paintLayer;
-let toolmode = 1;
-let modelSize = 20
+let modelSize = 20;
+let hitLayer;
+let uvShader;
+
 // Button Variables
 let colorRed;
 let colorOrange;
@@ -14,7 +16,8 @@ let colorBlue;
 let colorPurple;
 let eraser;
 let backButton;
-//let colorChoice = 10
+let colorChoice = 10;
+let brushSize = 20;
 //other
 let sizeButton;
 let leftButton;
@@ -54,7 +57,7 @@ paintLayer.noStroke();
     colorRed.style('height', '50px');
     colorRed.style("bottom", "65px");
     colorRed.style("right", "140px");
-    colorRed.mousePressed(colorChoice = 10);
+    colorRed.mousePressed(redButtonPressed);
   
   colorOrange = createButton('');
   // give the button a parent div
@@ -68,7 +71,7 @@ paintLayer.noStroke();
     colorOrange.style('height', '50px');
     colorOrange.style("bottom", "120px");
     colorOrange.style("right", "110px");
-    colorOrange.mousePressed(colorChoice = 20);
+    colorOrange.mousePressed(orangeButtonPressed);
 
   colorYellow = createButton('');
   // give the button a parent div
@@ -82,7 +85,7 @@ paintLayer.noStroke();
     colorYellow.style('height', '50px');
     colorYellow.style("bottom", "120px");
     colorYellow.style("right", "50px");
-    colorYellow.mousePressed(colorChoice = 30);
+    colorYellow.mousePressed(yellowButtonPressed);
 
   colorGreen = createButton('');
   // give the button a parent div
@@ -96,7 +99,7 @@ paintLayer.noStroke();
     colorGreen.style('height', '50px');
     colorGreen.style("bottom", "65px");
     colorGreen.style("right", "20px");
-    colorGreen.mousePressed(colorChoice = 40);
+    colorGreen.mousePressed(greenButtonPressed);
 
   colorBlue = createButton('');
   // give the button a parent div
@@ -110,7 +113,7 @@ paintLayer.noStroke();
     colorBlue.style('height', '50px');
     colorBlue.style("bottom", "10px");
     colorBlue.style("right", "50px");
-    colorBlue.mousePressed(colorChoice = 50);
+    colorBlue.mousePressed(blueButtonPressed);
 
   colorPurple = createButton('');
   // give the button a parent div
@@ -124,7 +127,7 @@ paintLayer.noStroke();
     colorPurple.style('height', '50px');
     colorPurple.style("bottom", "10px");
     colorPurple.style("right", "110px");
-    colorPurple.mousePressed(colorChoice = 60);
+    colorPurple.mousePressed(purpleButtonPressed);
 
     eraser = createButton('');
      // give the button a parent div
@@ -138,7 +141,7 @@ paintLayer.noStroke();
     eraser.style('height', '60px');
     eraser.style("bottom", "60px");
     eraser.style("right", "75px");
-    eraser.mousePressed(colorChoice = 100);
+    eraser.mousePressed(eraserButtonPressed);
 
     backButton = createButton('Back');
     // give the button a parent div
@@ -172,7 +175,6 @@ function draw(){
   pop();
 
   //  Key for movement control constrained to right mouse
-  if (toolmode === 1) {
     // Movement Keys
     if(keyIsPressed){
       if(key == "w"){
@@ -187,14 +189,16 @@ function draw(){
         modelSize++;
       } else if (key == "e"){
         modelSize--;
+      } else if (key == "-"){
+        brushSize--;
+      } else if (key == "="){
+        brushSize++;
       }
 
-    }    
- }
-
+    }
 
  //  Key for painting the model
-  if (toolmode === 2 && mouseIsPressed) {
+  if (mouseIsPressed) {
     //draw stuff
     let u = constrain(mouseX / width, 0, 1);
     let v = constrain(1-mouseY / height, 0, 1);
@@ -204,27 +208,26 @@ function draw(){
     let py = v * paintLayer.height;
 
     if (colorChoice == 10){
-    paintLayer.fill(230, 138, 117)
+    paintLayer.fill(230, 138, 117);
     } else if (colorChoice == 20){
-      paintLayer.fill( 249, 173, 119)
+      paintLayer.fill(249, 173, 119);
+    }else if (colorChoice == 30){
+      paintLayer.fill(249, 243, 159);
+    }else if (colorChoice == 40){
+      paintLayer.fill(202, 229, 138);
+    }else if (colorChoice == 50){
+      paintLayer.fill(125, 202, 222);
+    }else if (colorChoice == 60){
+      paintLayer.fill(199, 148, 186);
+    }else if (colorChoice == 100){
+      paintLayer.fill(255);
     }
-    
-    paintLayer.circle(px, py, 16);
+    paintLayer.circle(px, py, brushSize);
   }
- 
   //call a model
   Crab()
   }
 
-function keyPressed() {
-  //Keys defined one by one so pressing unused keys will be ignored
-  if (key === '1') {
-    toolmode = 1;
-  }
-  if (key === '2'){
-    toolmode = 2
-  }
-}
 
 function Crab(){
 push();
@@ -236,4 +239,32 @@ push();
   texture(paintLayer);
   model(oilDrum);
 pop();
+}
+
+function redButtonPressed(){
+  colorChoice = 10
+}
+
+function orangeButtonPressed(){
+  colorChoice = 20
+}
+
+function yellowButtonPressed(){
+  colorChoice = 30
+}
+
+function greenButtonPressed(){
+  colorChoice = 40
+}
+
+function blueButtonPressed(){
+  colorChoice = 50
+}
+
+function purpleButtonPressed(){
+  colorChoice = 60
+}
+
+function eraserButtonPressed(){
+  colorChoice = 100
 }
