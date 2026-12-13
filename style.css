@@ -49,19 +49,114 @@ h3 {
   font-size: x-large;
 }
 
-p {
+
+a {
   color: rgb(242, 205, 207);
   font-family: "Chicle", serif;
   font-weight: 400;
   font-style: normal;
+  position: absolute;
+  top: 300px;
+  left: 20px;
   font-size: x-large;
 }
 
-a {
+p1 {
   color: rgb(242, 205, 207);
- font-family: "Chicle", serif;
+  font-family: "Chicle", serif;
   font-weight: 400;
   font-style: normal;
+  position: absolute;
+  bottom: 150px;
+  right: 20px;
+  font-size: x-large;
+}
+
+p2 {
+  color: rgb(242, 205, 207);
+  font-family: "Chicle", serif;
+  font-weight: 400;
+  font-style: normal;
+  position: absolute;
+  bottom: 110px;
+  right: 20px;
+  font-size: x-large;
+}
+
+p3 {
+  color: rgb(242, 205, 207);
+  font-family: "Chicle", serif;
+  font-weight: 400;
+  font-style: normal;
+  position: absolute;
+  bottom: 70px;
+  right: 20px;
+  font-size: x-large;
+}
+
+p4 {
+  color: rgb(242, 205, 207);
+  font-family: "Chicle", serif;
+  font-weight: 400;
+  font-style: normal;
+  position: absolute;
+  bottom: 30px;
+  right: 20px;
+  font-size: x-large;
+}
+
+p5 {
+  color: rgb(242, 205, 207);
+  font-family: "Chicle", serif;
+  font-weight: 400;
+  font-style: normal;
+  position: absolute;
+  bottom: 0px;
+  right: 20px;
+  font-size: x-large;
+}
+
+p6 {
+  color: rgb(242, 205, 207);
+  font-family: "Chicle", serif;
+  font-weight: 400;
+  font-style: normal;
+  position: absolute;
+  top: 400px;
+  left: 20px;
+  font-size: x-large;
+}
+
+p7 {
+  color: rgb(242, 205, 207);
+  font-family: "Chicle", serif;
+  font-weight: 400;
+  font-style: normal;
+  position: absolute;
+  top: 430px;
+  left: 20px;
+  font-size: x-large;
+}
+
+p8 {
+  color: rgb(242, 205, 207);
+  font-family: "Chicle", serif;
+  font-weight: 400;
+  font-style: normal;
+  position: absolute;
+  top: 460px;
+  left: 20px;
+  font-size: x-large;
+}
+
+p9 {
+  color: rgb(242, 205, 207);
+  font-family: "Chicle", serif;
+  font-weight: 400;
+  font-style: normal;
+  position: absolute;
+  top: 490px;
+  left: 20px;
   font-size: x-large;
 }
 

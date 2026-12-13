@@ -35,8 +35,10 @@ let modelZR = 0;
 async function setup(){
   canvas = createCanvas(1000,800, WEBGL);
   canvas.parent("sketch-holder");
-  //load the 3D
-oilDrum = await loadModel('./Assets/OilDrum2.obj');
+  //loading 3D models
+redCrab = await loadModel('./Assets/Posed_Crab_optimized.obj');
+seaSnail = await loadModel ('./Assets/Merged_Snail_Decimated.obj');
+redFish = await loadModel ('./Assets/RedFish_Decimated.obj');
 angleMode(DEGREES)
 
 //Paintable textures that user sees
@@ -44,7 +46,49 @@ paintLayer = createGraphics(200,200);
 paintLayer.background(255);
 paintLayer.noStroke();
 
- //Create 6 color buttons
+//Buttons to select a model
+snailButton = createButton('Snail');
+  snailButton.parent("sketch-holder");
+  snailButton.style("font-family","Chicle")
+  snailButton.style('font-size','50px')
+  snailButton.parent("sketch-holder");
+  snailButton.style('background-color','#ffffff')
+  snailButton.style("position", "absolute");
+  snailButton.style('border-radius', '10%');
+  snailButton.style('width','200px');
+  snailButton.style('height','200px');
+  snailButton.style("top","200px");
+  snailButton.style("left","300px");
+  snailButton.mousePressed(Snail);
+
+crabButton = createButton('Crab');
+  crabButton.parent("sketch-holder");
+  crabButton.style("font-family","Chicle")
+  crabButton.style('font-size','50px')
+  crabButton.parent("sketch-holder");
+  crabButton.style('background-color','#ffffff')
+  crabButton.style("position", "absolute");
+  crabButton.style('border-radius', '10%');
+  crabButton.style('width','200px');
+  crabButton.style('height','200px');
+  crabButton.style("top","400px");
+  crabButton.style("left","200px");
+  crabButton.mousePressed(Crab);
+
+fishButton = createButton('Fish');
+  fishButton.parent("sketch-holder");
+  fishButton.style("font-family","Chicle")
+  fishButton.style('font-size','50px')
+  fishButton.parent("sketch-holder");
+  fishButton.style('background-color','#ffffff')
+  fishButton.style("position", "absolute");
+  fishButton.style('border-radius', '10%');
+  fishButton.style('width','200px');
+  fishButton.style('height','200px');
+  fishButton.style("top","400px");
+  fishButton.style("left","400px");
+  fishButton.mousePressed(Fish);
+//Create 6 color buttons
   colorRed = createButton('');
   // give the button a parent div
     colorRed.parent("sketch-holder");
@@ -143,17 +187,6 @@ paintLayer.noStroke();
     eraser.style("right", "75px");
     eraser.mousePressed(eraserButtonPressed);
 
-    backButton = createButton('Back');
-    // give the button a parent div
-    backButton.parent("sketch-holder");
-    backButton.style('background-color', '#ffffff');
-    backButton.style("position", "absolute");
-    // Size and placement
-    backButton.style('width', '60px');
-    backButton.style('height', '30px');
-    backButton.style("top", "30px");
-    backButton.style("left", "30px");
-
 
 }
 function draw(){
@@ -190,9 +223,17 @@ function draw(){
       } else if (key == "e"){
         modelSize--;
       } else if (key == "-"){
-        brushSize--;
+        if (brushSize == 1){
+          brushSize = 1
+        } else{
+          brushSize--;
+        }
       } else if (key == "="){
-        brushSize++;
+        if (brushSize == 40){
+          brushSize = 40
+        } else{
+          brushSize++;
+        }
       }
 
     }
@@ -224,8 +265,7 @@ function draw(){
     }
     paintLayer.circle(px, py, brushSize);
   }
-  //call a model
-  Crab()
+
   }
 
 
@@ -233,11 +273,56 @@ function Crab(){
 push();
   noStroke()
   scale(modelSize);
-  rotateX(modelXR)
-  rotateY(modelYR)
-  rotateZ(modelZR)
+  rotateX(180);
+  rotateX(modelXR);
+  rotateY(modelYR);
+  rotateZ(modelZR);
   texture(paintLayer);
-  model(oilDrum);
+  model(redCrab);
+  returnButton();
+  imageSave();
+  snailButton.remove();
+  crabButton.remove();
+  fishButton.remove();
+pop();
+}
+
+function Fish(){
+push();
+  noStroke()
+  scale(modelSize);
+  rotateX(180);
+  rotateY(180);
+  rotateX(modelXR);
+  rotateY(modelYR);
+  rotateZ(modelZR);
+  fill(255);
+  texture(paintLayer);
+  model(redFish);
+  returnButton();
+  imageSave();
+  snailButton.remove();
+  crabButton.remove();
+  fishButton.remove();
+pop();
+}
+
+function Snail(){
+push();
+  noStroke()
+  scale(modelSize);
+  rotateX(180)
+  rotateX(modelXR);
+  rotateY(modelYR);
+  rotateZ(modelZR);
+  fill(255);
+  texture(paintLayer);
+  model(seaSnail);
+  returnButton();
+  imageSave();
+  snailButton.remove();
+  crabButton.remove();
+  fishButton.remove();
 pop();
 }
 
@@ -267,4 +352,42 @@ function purpleButtonPressed(){
 
 function eraserButtonPressed(){
   colorChoice = 100
+}
+
+function returnButton(){
+  backButton = createButton('Back');
+    // give the button a parent div
+    backButton.parent("sketch-holder");
+    backButton.style("font-family","Chicle")
+    backButton.style('font-size','20px')
+    backButton.style('background-color', '#ffffff');
+    backButton.style("position", "absolute");
+    backButton.style('border-radius', '10%');
+    // Size and placement
+    backButton.style('width', '60px');
+    backButton.style('height', '30px');
+    backButton.style("top", "30px");
+    backButton.style("left", "30px");
+    backButton.mousePressed(setup);
+}
+
+function imageSave(){
+  // Save Function
+saveButton = createButton('Save Image')
+  saveButton.parent("sketch-holder");
+  saveButton.style("font-family","Chicle")
+  saveButton.style('font-size','20px')
+  saveButton.parent("sketch-holder");
+  saveButton.style('background-color','#ffffff')
+  saveButton.style("position", "absolute");
+  saveButton.style('border-radius', '10%');
+  saveButton.style('width','100px');
+  saveButton.style('height','30px');
+  saveButton.style("top","30px");
+  saveButton.style("left","100px");
+  saveButton.mousePressed(saveSketch);
+}
+
+function saveSketch(){
+  saveCanvas('My_Pet','png')
 }
