@@ -39,8 +39,8 @@ async function setup(){
   canvas = createCanvas(1000,800, WEBGL);
   canvas.parent("sketch-holder");
   //loading 3D models
-redCrab = await loadModel('./Assets/Posed_Crab_optimized.obj');
-seaSnail = await loadModel ('./Assets/Merged_Snail_Decimated.obj');
+redCrab = await loadModel('./Assets/Paint_Crab.obj');
+seaSnail = await loadModel ('./Assets/Paint_Snail.obj');
 redFish = await loadModel ('./Assets/RedFish_Decimated.obj');
 angleMode(DEGREES)
 
