@@ -48,7 +48,7 @@ angleMode(DEGREES)
 paintLayer = createGraphics(200,200);
 paintLayer.background(255);
 paintLayer.noStroke();
-
+currentModel = null
 //Buttons to select a model
 snailButton = createButton('Snail');
   snailButton.parent("sketch-holder");
@@ -386,7 +386,6 @@ function returnButton(){
     backButton.style("top", "30px");
     backButton.style("left", "30px");
     backButton.mousePressed(setup);
-    backButton.mousePressed(modelNull)
 }
 
 function imageSave(){
