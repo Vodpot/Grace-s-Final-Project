@@ -1,7 +1,10 @@
 //Grace Granger Final Project for Creative Code
 
 //define 3D model variable
-let oilDrum;
+let redCrab;
+let seaSnail;
+let redFish;
+let currentModel = null;
 let paintLayer;
 let modelSize = 20;
 let hitLayer;
@@ -266,11 +269,24 @@ function draw(){
     paintLayer.circle(px, py, brushSize);
   }
 
+  if (currentModel !== null) {
+    push();
+      noStroke();
+      scale(modelSize);
+      rotateX(180 + modelXR);
+      rotateY(modelYR);
+      rotateZ(modelZR);
+      texture(paintLayer);
+      model(currentModel);
+    pop();
+  }
+
   }
 
 
 function Crab(){
 push();
+  currentModel = redCrab
   noStroke()
   scale(modelSize);
   rotateX(180);
@@ -289,10 +305,10 @@ pop();
 
 function Fish(){
 push();
+  currentModel = redFish
   noStroke()
   scale(modelSize);
-  rotateX(180);
-  rotateY(180);
+  rotateZ(180);
   rotateX(modelXR);
   rotateY(modelYR);
   rotateZ(modelZR);
@@ -309,6 +325,7 @@ pop();
 
 function Snail(){
 push();
+  currentModel = seaSnail
   noStroke()
   scale(modelSize);
   rotateX(180)
@@ -369,6 +386,7 @@ function returnButton(){
     backButton.style("top", "30px");
     backButton.style("left", "30px");
     backButton.mousePressed(setup);
+    backButton.mousePressed(modelNull)
 }
 
 function imageSave(){
@@ -390,4 +408,9 @@ saveButton = createButton('Save Image')
 
 function saveSketch(){
   saveCanvas('My_Pet','png')
+}
+
+function modelNull(){
+  //Sets current model back to null to remove models when navigating
+  currentModel = null
 }
