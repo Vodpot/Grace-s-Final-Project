@@ -41,7 +41,7 @@ async function setup(){
   //loading 3D models
 redCrab = await loadModel('./Assets/Paint_Crab.obj');
 seaSnail = await loadModel ('./Assets/Paint_Snail.obj');
-redFish = await loadModel ('./Assets/RedFish_Decimated.obj');
+redFish = await loadModel ('./Assets/Paint_Fish.obj');
 angleMode(DEGREES)
 
 //Paintable textures that user sees
