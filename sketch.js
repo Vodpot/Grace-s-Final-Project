@@ -56,21 +56,6 @@ paintLayer.background(255);
 paintLayer.noStroke();
 currentModel = null
 
-//Artist Statement Button
-statementButton = createButton('Artist Statement');
-  statementButton.parent("sketch-holder");
-  statementButton.style("font-family","Chicle")
-  statementButton.style('font-size','50px')
-  statementButton.parent("sketch-holder");
-  statementButton.style('background-color','#ffffff')
-  statementButton.style("position", "absolute");
-  statementButton.style('border-radius', '10%');
-  statementButton.style('width','300px');
-  statementButton.style('height','100px');
-  statementButton.style("bottom","25px");
-  statementButton.style("left","50px");
-  statementButton.mousePressed(artistStatement);
-
 //Buttons to select a model
 snailButton = createButton('Snail');
   snailButton.parent("sketch-holder");
@@ -529,21 +514,7 @@ function returnButton(){
     backButton.style("top", "30px");
     backButton.style("left", "30px");
     backButton.mousePressed(setup);
-}
 
-function artistStatement(){
-push();
-  returnButton();
-  snailButton.remove();
-  crabButton.remove();
-  fishButton.remove();
-  sphereButton.remove();
-  boxButton.remove();
-  coneButton.remove();
-  statementButton.remove();
-pop();
-
-  background(0,0,0,0.1);
 }
 
 function imageSave(){

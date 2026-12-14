@@ -189,7 +189,7 @@ p12 {
   font-style: normal;
   position: absolute;
   text-align: center;
-  top: 150px;
+  bottom: -400px;
   right: 300px;
   left: 330px;
   font-size: x-large;
