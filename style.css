@@ -160,6 +160,41 @@ p9 {
   font-size: x-large;
 }
 
+p10 {
+  color: rgb(58, 50, 56);
+  font-family: "Chicle", serif;
+  font-weight: 400;
+  font-style: normal;
+  position: absolute;
+  top: 60px;
+  left: 330px;
+  font-size: x-large;
+}
+
+p11 {
+  color: rgb(58, 50, 56);
+  font-family: "Chicle", serif;
+  font-weight: 400;
+  font-style: normal;
+  position: absolute;
+  top: 60px;
+  right: 300px;
+  font-size: x-large;
+}
+
+p12 {
+  color: rgb(242, 205, 207);
+  font-family: serif;
+  font-weight: 400;
+  font-style: normal;
+  position: absolute;
+  text-align: center;
+  top: 150px;
+  right: 300px;
+  left: 330px;
+  font-size: x-large;
+}
+
 #sketch-holder {
   position: relative;
   display: block;

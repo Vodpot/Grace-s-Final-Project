@@ -4,6 +4,9 @@
 let redCrab;
 let seaSnail;
 let redFish;
+let coloringBall;
+let coloringBox;
+let coloringCone;
 let currentModel = null;
 let paintLayer;
 let modelSize = 20;
@@ -42,6 +45,9 @@ async function setup(){
 redCrab = await loadModel('./Assets/Paint_Crab.obj');
 seaSnail = await loadModel ('./Assets/Paint_Snail.obj');
 redFish = await loadModel ('./Assets/Paint_Fish.obj');
+coloringBall = await loadModel ('./Assets/Paint_Ball.obj');
+coloringBox = await loadModel ('./Assets/Paint_Box.obj');
+coloringCone = await loadModel ('./Assets/Paint_Cone.obj');
 angleMode(DEGREES)
 
 //Paintable textures that user sees
@@ -49,6 +55,22 @@ paintLayer = createGraphics(200,200);
 paintLayer.background(255);
 paintLayer.noStroke();
 currentModel = null
+
+//Artist Statement Button
+statementButton = createButton('Artist Statement');
+  statementButton.parent("sketch-holder");
+  statementButton.style("font-family","Chicle")
+  statementButton.style('font-size','50px')
+  statementButton.parent("sketch-holder");
+  statementButton.style('background-color','#ffffff')
+  statementButton.style("position", "absolute");
+  statementButton.style('border-radius', '10%');
+  statementButton.style('width','300px');
+  statementButton.style('height','100px');
+  statementButton.style("bottom","25px");
+  statementButton.style("left","50px");
+  statementButton.mousePressed(artistStatement);
+
 //Buttons to select a model
 snailButton = createButton('Snail');
   snailButton.parent("sketch-holder");
@@ -58,10 +80,10 @@ snailButton = createButton('Snail');
   snailButton.style('background-color','#ffffff')
   snailButton.style("position", "absolute");
   snailButton.style('border-radius', '10%');
-  snailButton.style('width','200px');
-  snailButton.style('height','200px');
-  snailButton.style("top","200px");
-  snailButton.style("left","300px");
+  snailButton.style('width','150px');
+  snailButton.style('height','150px');
+  snailButton.style("top","50px");
+  snailButton.style("right","50px");
   snailButton.mousePressed(Snail);
 
 crabButton = createButton('Crab');
@@ -72,10 +94,10 @@ crabButton = createButton('Crab');
   crabButton.style('background-color','#ffffff')
   crabButton.style("position", "absolute");
   crabButton.style('border-radius', '10%');
-  crabButton.style('width','200px');
-  crabButton.style('height','200px');
-  crabButton.style("top","400px");
-  crabButton.style("left","200px");
+  crabButton.style('width','150px');
+  crabButton.style('height','150px');
+  crabButton.style("top","250px");
+  crabButton.style("right","50px");
   crabButton.mousePressed(Crab);
 
 fishButton = createButton('Fish');
@@ -86,11 +108,54 @@ fishButton = createButton('Fish');
   fishButton.style('background-color','#ffffff')
   fishButton.style("position", "absolute");
   fishButton.style('border-radius', '10%');
-  fishButton.style('width','200px');
-  fishButton.style('height','200px');
-  fishButton.style("top","400px");
-  fishButton.style("left","400px");
+  fishButton.style('width','150px');
+  fishButton.style('height','150px');
+  fishButton.style("top","450px");
+  fishButton.style("right","50px");
   fishButton.mousePressed(Fish);
+
+sphereButton = createButton('Ball');
+  sphereButton.parent("sketch-holder");
+  sphereButton.style("font-family","Chicle")
+  sphereButton.style('font-size','50px')
+  sphereButton.parent("sketch-holder");
+  sphereButton.style('background-color','#ffffff')
+  sphereButton.style("position", "absolute");
+  sphereButton.style('border-radius', '10%');
+  sphereButton.style('width','150px');
+  sphereButton.style('height','150px');
+  sphereButton.style("top","450px");
+  sphereButton.style("left","50px");
+  sphereButton.mousePressed(ballModel);
+
+boxButton = createButton('Box');
+  boxButton.parent("sketch-holder");
+  boxButton.style("font-family","Chicle")
+  boxButton.style('font-size','50px')
+  boxButton.parent("sketch-holder");
+  boxButton.style('background-color','#ffffff')
+  boxButton.style("position", "absolute");
+  boxButton.style('border-radius', '10%');
+  boxButton.style('width','150px');
+  boxButton.style('height','150px');
+  boxButton.style("top","250px");
+  boxButton.style("left","50px");
+  boxButton.mousePressed(boxModel);
+
+coneButton = createButton('Cone');
+  coneButton.parent("sketch-holder");
+  coneButton.style("font-family","Chicle")
+  coneButton.style('font-size','50px')
+  coneButton.parent("sketch-holder");
+  coneButton.style('background-color','#ffffff')
+  coneButton.style("position", "absolute");
+  coneButton.style('border-radius', '10%');
+  coneButton.style('width','150px');
+  coneButton.style('height','150px');
+  coneButton.style("top","50px");
+  coneButton.style("left","50px");
+  coneButton.mousePressed(coneModel);
+
 //Create 6 color buttons
   colorRed = createButton('');
   // give the button a parent div
@@ -300,6 +365,10 @@ push();
   snailButton.remove();
   crabButton.remove();
   fishButton.remove();
+  sphereButton.remove();
+  boxButton.remove();
+  coneButton.remove();
+  statementButton.remove();
 pop();
 }
 
@@ -320,6 +389,10 @@ push();
   snailButton.remove();
   crabButton.remove();
   fishButton.remove();
+  sphereButton.remove();
+  boxButton.remove();
+  coneButton.remove();
+  statementButton.remove();
 pop();
 }
 
@@ -340,6 +413,76 @@ push();
   snailButton.remove();
   crabButton.remove();
   fishButton.remove();
+  sphereButton.remove();
+  boxButton.remove();
+  coneButton.remove();
+  statementButton.remove();
+pop();
+}
+
+function ballModel(){
+push();
+  currentModel = coloringBall
+  noStroke()
+  rotateX(modelXR);
+  rotateY(modelYR);
+  rotateZ(modelZR);
+  fill(255);
+  texture(paintLayer);
+  model(coloringBall)
+  returnButton();
+  imageSave();
+  snailButton.remove();
+  crabButton.remove();
+  fishButton.remove();
+  sphereButton.remove();
+  boxButton.remove();
+  coneButton.remove();
+  statementButton.remove();
+pop();
+}
+
+function boxModel(){
+push();
+  currentModel = coloringBox
+  noStroke()
+  rotateX(modelXR);
+  rotateY(modelYR);
+  rotateZ(modelZR);
+  fill(255);
+  texture(paintLayer);
+  model(coloringBox)
+  returnButton();
+  imageSave();
+  snailButton.remove();
+  crabButton.remove();
+  fishButton.remove();
+  sphereButton.remove();
+  boxButton.remove();
+  coneButton.remove();
+  statementButton.remove();
+pop();
+}
+
+function coneModel(){
+push();
+  currentModel = coloringCone
+  noStroke()
+  rotateX(modelXR);
+  rotateY(modelYR);
+  rotateZ(modelZR);
+  fill(255);
+  texture(paintLayer);
+  model(coloringBox)
+  returnButton();
+  imageSave();
+  snailButton.remove();
+  crabButton.remove();
+  fishButton.remove();
+  sphereButton.remove();
+  boxButton.remove();
+  coneButton.remove();
+  statementButton.remove();
 pop();
 }
 
@@ -386,6 +529,21 @@ function returnButton(){
     backButton.style("top", "30px");
     backButton.style("left", "30px");
     backButton.mousePressed(setup);
+}
+
+function artistStatement(){
+push();
+  returnButton();
+  snailButton.remove();
+  crabButton.remove();
+  fishButton.remove();
+  sphereButton.remove();
+  boxButton.remove();
+  coneButton.remove();
+  statementButton.remove();
+pop();
+
+  background(0,0,0,0.1);
 }
 
 function imageSave(){
